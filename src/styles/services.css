@@ -1,0 +1,125 @@
+:root {
+  --color-blue: #1e88e5;
+  --color-blue-dark: #0d47a1;
+  --color-teal: #00acc1;
+  --color-white: #fff;
+  --color-gray-light: #f5f7fa;
+  --color-text-dark: #333;
+  --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== SERVICES SECTION ===== */
+.services {
+  background: var(--color-gray-light);
+  text-align: center;
+  padding: 80px 20px;
+  font-family: var(--font-primary);
+}
+
+/* Section Title */
+.section-title {
+  font-size: 34px;
+  margin-bottom: 50px;
+  color: var(--color-blue-dark);
+  font-weight: 700;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: var(--color-teal);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Grid Layout */
+.service-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Service Card */
+.service-card {
+  background: var(--color-white);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 25px 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  outline: none;
+
+  /* Scroll animation initial state */
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Show card when visible */
+.service-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover / Focus effect */
+.service-card:hover,
+.service-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(30, 136, 229, 0.15);
+}
+
+/* Icon */
+.service-icon {
+  font-size: 36px;
+  color: var(--color-teal);
+  margin-bottom: 16px;
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+  transform: rotate(10deg) scale(1.1);
+}
+
+/* Card Content */
+.service-content h4 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-blue-dark);
+  margin-bottom: 12px;
+}
+
+.service-content p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-dark);
+}
+
+.service-content strong {
+  color: var(--color-teal);
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 28px;
+  }
+
+  .service-content h4 {
+    font-size: 18px;
+  }
+
+  .service-content p {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,228 @@
+:root {
+  --color-blue-dark: #1e88e5;
+  --color-blue-medium: #42a5f5;
+  --color-teal: #00acc1;
+  --color-white: #fff;
+  --color-text-dark: #333;
+  --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  z-index: 1000;
+  font-family: var(--font-primary);
+  color: var(--color-white);
+  transition: background 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+/* Scroll effect */
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+  color: var(--color-text-dark);
+}
+
+/* ===== CONTAINER ===== */
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== LOGO (behaves like nav links) ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+  position: relative;
+  color: inherit;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.logo img {
+  height: 50px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo hover & focus */
+.logo:hover,
+.logo:focus-visible {
+  color: var(--color-teal);
+  transform: translateY(-2px);
+}
+
+/* Logo underline animation */
+.logo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: var(--color-teal);
+  transition: width 0.3s ease;
+}
+
+.logo:hover::after,
+.logo:focus-visible::after {
+  width: 100%;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links li {
+  position: relative;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 8px 0;
+  transition: transform 0.2s ease;
+}
+
+/* Link colors based on scroll */
+.navbar:not(.scrolled) .nav-links a {
+  color: var(--color-white);
+}
+
+.navbar.scrolled .nav-links a {
+  color: var(--color-text-dark);
+}
+
+.nav-links a {
+  text-decoration: none;
+  outline-offset: 3px;
+  transition: color 0.3s ease;
+}
+
+/* Hover & focus */
+.nav-links li:hover,
+.nav-links li:focus-within {
+  transform: translateY(-2px);
+}
+
+.nav-links li:hover a,
+.nav-links li:focus-within a {
+  color: var(--color-teal);
+}
+
+/* Underline animation */
+.nav-links li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--color-teal);
+  transition: width 0.3s ease;
+}
+
+.nav-links li:hover::after,
+.nav-links li:focus-within::after {
+  width: 100%;
+}
+
+/* Keyboard focus */
+.nav-links a:focus-visible {
+  outline: 2px solid var(--color-teal);
+  border-radius: 4px;
+}
+
+/* ===== HAMBURGER ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 26px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-blue-medium);
+  transition: all 0.3s ease;
+}
+
+/* Hamburger color on scroll */
+.navbar:not(.scrolled) .hamburger span {
+  background: var(--color-white);
+}
+
+.navbar.scrolled .hamburger span {
+  background: var(--color-text-dark);
+}
+
+/* Hamburger animation */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 54px;
+    left: 0;
+    width: 100%;
+    background: #f5f7fa;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 0;
+    transform: translateY(-120%);
+    transition: transform 0.4s ease;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-links.active {
+    transform: translateY(0);
+  }
+
+  .nav-links li {
+    font-size: 18px;
+    padding: 12px 0;
+  }
+
+  .nav-links a {
+    color: var(--color-text-dark);
+  }
+
+
+  .navbar:not(.scrolled) .nav-links a {
+  color: var(--color-text-dark);
+}
+
+.navbar.scrolled .nav-links a {
+  color: var(--color-text-dark);
+}
+}

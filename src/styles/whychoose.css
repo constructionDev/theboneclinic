@@ -1,0 +1,105 @@
+:root {
+  --color-blue: #1e88e5;
+  --color-teal: #00acc1;
+  --color-white: #fff;
+  --color-gray-light: #f0f6ff;
+  --color-text-dark: #333;
+  --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== WHY CHOOSE US SECTION ===== */
+.why {
+  background: var(--color-gray-light);
+  text-align: center;
+  padding: 80px 20px;
+  font-family: var(--font-primary);
+  overflow: hidden;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 34px;
+  color: var(--color-blue);
+  font-weight: 700;
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: var(--color-teal);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Grid Layout */
+.why-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Card Styling with scroll animation */
+.why-card {
+  background: var(--color-white);
+  border-radius: 16px;
+  padding: 40px 25px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  outline: none;
+
+  /* Initial hidden state */
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease, box-shadow 0.3s ease;
+}
+
+/* When card becomes visible */
+.why-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover / Focus effect */
+.why-card:hover,
+.why-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 45px rgba(30, 136, 229, 0.15);
+}
+
+/* Icon Styling */
+.why-icon {
+  font-size: 36px;
+  color: var(--color-teal);
+  margin-bottom: 20px;
+}
+
+/* Card Title */
+.why-card h4 {
+  font-size: 20px;
+  color: var(--color-blue);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .why-card {
+    padding: 30px 20px;
+  }
+
+  .why-card h4 {
+    font-size: 18px;
+  }
+}
