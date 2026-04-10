@@ -36,10 +36,14 @@ const Footer = () => {
           <p>✉️ info@boneclinic.com</p>
         </div>
 
+
+
       </div>
 
       <div className="footer-bottom">
         &copy; 2026 The Bone Clinic, Raipur. All Rights Reserved.
+         <br />
+        {/* Developed by Naman Jain */}
       </div>
     </footer>
   );
